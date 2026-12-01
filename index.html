@@ -5,18 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anas KARTAOUI</title>
 
-  <!-- Computer Modern via cdn.jsdelivr.net (Latin Modern Math / CMU Serif) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
   <link rel="icon" type="image/png" href="icon.png" />
   <style>
+    /* ── Fonts ──────────────────────────────────── */
+    /* ET Book — from github.com/edwardtufte/et-book, self-hosted in assets/fonts/et-book/ */
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.ttf") format("truetype");
+      font-weight: normal; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.ttf") format("truetype");
+      font-weight: normal; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-semi-bold-old-style-figures/et-book-semi-bold-old-style-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-semi-bold-old-style-figures/et-book-semi-bold-old-style-figures.ttf") format("truetype");
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-bold-line-figures/et-book-bold-line-figures.ttf") format("truetype");
+      font-weight: bold; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Elzevier Caps";
+      src: url("assets/fonts/ElzevierCaps.ttf") format("truetype");
+      font-weight: normal; font-style: normal; font-display: block;
+    }
+
     :root {
-      --cream: #faf8f2;
-      --ink:   #1a1a1a;
-      --muted: #555;
-      --rule:  #c8c0aa;
-      --accent:#2c5282;
-      --max-w: 920px;
-      font-size: 21px; /* bumped base size */
+      --cream: #fbf9f4;
+      --ink:   #1c2533;
+      --muted: #5b5f66;
+      --rule:  #d8cfbb;
+      --accent:#a0522d;   /* link color (warm sienna, like scoste.fr) */
+      --gold:  #c9a227;
+      --brick: #7a2e22;
+      --paper: #f1ece0;
+      /* type scale */
+      --fs-xs:   0.75rem;  /* tags, status */
+      --fs-sm:   0.85rem;  /* dates, labels, buttons, small caps */
+      --fs-base: 1rem;     /* body text */
+      --fs-md:   1.2rem;   /* entry / project titles */
+      --fs-lg:   2rem;     /* section titles */
+      --fs-xl:   2.6rem;   /* name */
+      font-size: 19px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,91 +65,118 @@
     body {
       background: var(--cream);
       color: var(--ink);
-      font-family: "Computer Modern Serif", "CMU Serif", Georgia, serif;
-      font-size: 19px; /* was 17px */
-      line-height: 1.75;
+      font-family: "ET Book", "EB Garamond", Palatino, Georgia, serif;
+      font-size: var(--fs-base);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ── Layout ─────────────────────────────── */
-    .page {
-      max-width: var(--max-w);
+    ::selection { background: var(--brick); color: var(--cream); }
+
+    a { color: var(--accent); }
+
+    /* ── Two-column layout ─────────────────────── */
+    .layout {
+      display: flex;
+      gap: 5rem;
+      max-width: 1250px;
       margin: 0 auto;
-      padding: 3rem 2rem 6rem;
+      padding: 4.5rem 3rem 6rem;
+      align-items: flex-start;
     }
 
-    /* ── Nav ─────────────────────────────────── */
+    /* ── Sidebar ───────────────────────────────── */
+    .sidebar {
+      width: 310px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 3rem;
+      align-self: flex-start;
+      text-align: right;
+    }
+
+    .sidebar-name {
+      margin-bottom: 0.9rem;
+      line-height: 1.05;
+    }
+
+    .sidebar-name .first-name,
+    .sidebar-name .last-name {
+      display: block;
+      font-size: var(--fs-xl);
+      font-weight: bold;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    .initial {
+      font-family: "Elzevier Caps", "ET Book", serif;
+      font-weight: normal;
+      font-size: 1.25em;
+      line-height: 1;
+      color: var(--brick);
+    }
+
+    .tagline {
+      font-size: var(--fs-sm);
+      color: var(--gold);
+      font-variant: small-caps;
+      letter-spacing: 0.16em;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    /* ── Vertical nav ──────────────────────────── */
     nav {
       display: flex;
-      justify-content: center;
-      gap: 2rem;
-      padding: 1.2rem 2rem;
-      border-bottom: 1px solid var(--rule);
-      font-size: 20px; /* was 14px */
-      letter-spacing: 0.04em;
-      position: sticky;
-      top: 0;
-      background: var(--cream);
-      z-index: 100;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.35rem;
+      margin-bottom: 0;
     }
+
     nav a {
-      color: var(--muted);
+      font-weight: 600;  /* ET Book semi-bold */
+      font-variant: small-caps;
+      letter-spacing: 0.12em;
+      color: var(--ink);
       text-decoration: none;
+      font-size: var(--fs-base);
       transition: color .2s;
     }
-    nav a:hover { color: var(--ink); }
 
-    /* ── Header ─────────────────────────────── */
-    .header {
-      text-align: center;
-      padding: 4.5rem 0 2.5rem;
-      border-bottom: 1.5px solid var(--ink);
-    }
-    .header h1 {
-      font-size: 2.9rem; /* was 2.6rem */
-      font-weight: normal;
-      letter-spacing: 0.02em;
-      margin-bottom: .4rem;
-    }
-    .header .subtitle {
-      font-size: 1.15rem; /* was 1rem */
-      color: var(--muted);
-      font-style: italic;
-      margin-bottom: 1.2rem;
-    }
-    .header .links {
-      display: flex;
-      justify-content: center;
-      gap: 1.6rem;
-      font-size: 18px; /* was 16px */
-      flex-wrap: wrap;
-    }
-    .header .links a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .header .links a:hover { text-decoration: underline; }
+    nav a:hover { color: var(--brick); }
 
-    /* ── Sections ───────────────────────────── */
+    /* ── Main content ──────────────────────────── */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding-top: 2.2rem;
+    }
+
+    /* ── Sections ──────────────────────────────── */
     section {
-      margin-top: 3rem;
-      padding-top: 1rem;
-      scroll-margin-top: 60px;
+      margin-top: 3.5rem;
+      scroll-margin-top: 3rem;
     }
+
+    section:first-child { margin-top: 0; }
 
     section h2 {
-      font-size: 1.3rem; /* was 1.15rem */
+      font-size: var(--fs-lg);
       font-weight: normal;
-      font-variant: small-caps;
-      letter-spacing: 0.08em;
-      border-bottom: 0.5px solid var(--rule);
-      padding-bottom: .4rem;
-      margin-bottom: 1.4rem;
+      font-style: italic;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
       color: var(--ink);
     }
 
     p { margin-bottom: .9rem; }
 
-    /* ── Blog preview ───────────────────────── */
+    /* ── Blog preview ───────────────────────────── */
     .blog-preview {
       display: grid;
       grid-template-columns: 1fr 150px;
@@ -118,11 +184,11 @@
       align-items: center;
       padding: 1.5rem;
       border: 1px solid var(--rule);
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.24);
+      border-radius: 2px;
+      background: var(--paper);
     }
     .blog-preview h3 {
-      font-size: 1.25rem;
+      font-size: var(--fs-md);
       font-weight: normal;
       margin-bottom: .45rem;
     }
@@ -136,69 +202,44 @@
       color: var(--accent);
       text-decoration: none;
     }
-    .blog-link:hover { text-decoration: underline; }
+    .blog-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     @media (max-width: 560px) {
       .blog-preview { grid-template-columns: 1fr; }
       .blog-preview img { grid-row: 1; margin: 0 auto; }
     }
 
-    /* ── About ──────────────────────────────── */
-    .avatar {
-      width: 180px;
-      height: 180px;
-      border-radius: 10%; 
-      border: 1px solid var(--rule);
-      object-fit: cover;
-      justify-self: center;
-    }
-    .avatar-placeholder {
-      width: 180px;
-      height: 180px;
-      border-radius: 10%;
-      border: 1px solid var(--rule);
-      background: #ede9df;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-      justify-self: center;
-      color: var(--muted);
-    }
-
-    @media (max-width: 560px) {
-      .about-grid { grid-template-columns: 1fr; }
-      .avatar-placeholder { margin: 0 auto 1rem; }
-    }
-
-    /* ── Education / Experience entries ─────── */
+    /* ── Education / Experience entries ─────────── */
     .entry {
       display: grid;
-      grid-template-columns: 120px 1fr;
+      grid-template-columns: 125px 1fr;
       gap: .5rem 1.4rem;
       margin-bottom: 1.6rem;
       align-items: start;
     }
     .entry-year {
-      font-size: 17px; /* was 15px */
+      font-size: var(--fs-sm);
+      font-variant: small-caps;
+      letter-spacing: 0.05em;
       color: var(--muted);
-      padding-top: 2px;
+      padding-top: 3px;
       text-align: right;
       white-space: nowrap;
     }
     .entry-body h3 {
-      font-size: 1.15rem; /* was 1rem */
+      font-size: var(--fs-md);
+      line-height: 1.35;
       font-weight: normal;
-      font-style: italic;
       margin-bottom: .1rem;
     }
     .entry-body .place {
-      font-size: 18px; /* was 16px */
+      font-size: var(--fs-sm);
+      font-style: italic;
       color: var(--muted);
       margin-bottom: .3rem;
     }
     .entry-body p {
-      font-size: 18px; /* was 16px */
+      font-size: var(--fs-base);
       margin-bottom: 0;
     }
 
@@ -214,14 +255,15 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 16px;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
+      padding: 6px 18px;
+      border: 1px solid var(--brick);
+      border-radius: 2px;
       background: transparent;
-      color: var(--muted);
+      color: var(--brick);
       font-family: inherit;
-      font-size: 15px;
-      letter-spacing: 0.03em;
+      font-size: var(--fs-sm);
+      font-variant: small-caps;
+      letter-spacing: 0.08em;
       text-decoration: none;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -229,21 +271,21 @@
 
     .entry-links a:hover,
     .entry-links button:hover {
-      background: var(--muted);
-      border-color: var(--muted);
+      background: var(--brick);
+      border-color: var(--brick);
       color: var(--cream);
     }
 
     .entry-links a:active,
     .entry-links button:active {
-      background: #333;
-      border-color: #333;
+      background: #5e2219;
+      border-color: #5e2219;
     }
 
     .entry-links button.active {
-      background: var(--muted);
+      background: var(--brick);
       color: var(--cream);
-      border-color: var(--muted);
+      border-color: var(--brick);
     }
 
     .naist-memories {
@@ -253,9 +295,7 @@
       margin-bottom: 50px;
     }
 
-    .naist-memories.show {
-      display: block;
-    }
+    .naist-memories.show { display: block; }
 
     .camera-flash {
       position: absolute;
@@ -267,9 +307,7 @@
       border-radius: 4px;
     }
 
-    .camera-flash.flash {
-      animation: flashPop 0.5s ease-out;
-    }
+    .camera-flash.flash { animation: flashPop 0.5s ease-out; }
 
     @keyframes flashPop {
       0%   { opacity: 0; }
@@ -291,50 +329,46 @@
       width: 200px;
       height: 220px;
       object-fit: cover;
-      border-radius: 6px;
-      border: 4px solid #fff;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+      border-radius: 2px;
+      border: 5px solid #fffdf8;
+      box-shadow: 0 6px 14px rgba(40,30,20,0.25);
       opacity: 0;
       cursor: pointer;
       transform: translate(-50%, -30px) rotate(0deg) scale(0.9);
       transition: transform 0.5s cubic-bezier(.2,.8,.3,1.1), opacity 0.4s ease, box-shadow 0.2s ease;
     }
 
-    .photo-grid.stacked img:hover {
-      box-shadow: 0 10px 22px rgba(0,0,0,0.35);
-    }
+    .photo-grid.stacked img:hover { box-shadow: 0 10px 22px rgba(40,30,20,0.35); }
 
     .photo-grid.spread img:hover {
-      box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+      box-shadow: 0 10px 26px rgba(40,30,20,0.4);
       z-index: 20 !important;
     }
 
-    /* ── Lightbox ───────────────────────────── */
+    /* ── Lightbox ───────────────────────────────── */
     .lightbox-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(20,18,14,0.85);
+      background: rgba(28,22,16,0.88);
       z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 2rem;
     }
-    .lightbox-overlay.show {
-      display: flex;
-    }
+    .lightbox-overlay.show { display: flex; }
     .lightbox-overlay img {
       max-width: 90vw;
       max-height: 85vh;
-      border-radius: 6px;
-      border: 5px solid #fff;
+      border-radius: 2px;
+      border: 6px solid #fffdf8;
       box-shadow: 0 10px 40px rgba(0,0,0,0.5);
     }
     .lightbox-close {
       position: absolute;
       top: 1.5rem;
       right: 2rem;
-      color: #fff;
+      color: #fffdf8;
       font-size: 2rem;
       background: none;
       border: none;
@@ -359,42 +393,40 @@
     .photo-grid.stacked img:nth-child(9)  { transform: translate(-44%, 16px)  rotate(5deg)   scale(1); z-index: 2; }
     .photo-grid.stacked img:nth-child(10) { transform: translate(-49%, 8px)   rotate(-2deg)  scale(1); z-index: 1; }
 
-    /* fanned out spread, triggered on click */
+    /* fanned out spread — photos a bit smaller so the fan fits the narrower column */
     .photo-grid.spread img {
       opacity: 1;
       z-index: 1;
+      width: 150px;
+      height: 165px;
     }
     .photo-grid.spread img:nth-child(1)  { transform: translate(-290%, 10%) rotate(-14deg); }
     .photo-grid.spread img:nth-child(2)  { transform: translate(-210%, 10%) rotate(9deg); }
     .photo-grid.spread img:nth-child(3)  { transform: translate(-110%, 10%) rotate(-6deg); }
     .photo-grid.spread img:nth-child(4)  { transform: translate(-10%,  10%) rotate(5deg); }
     .photo-grid.spread img:nth-child(5)  { transform: translate(90%,   10%) rotate(-3deg); }
-    .photo-grid.spread img:nth-child(6)  { transform: translate(-290%, 60%) rotate(4deg); }
-    .photo-grid.spread img:nth-child(7)  { transform: translate(-210%, 60%) rotate(-7deg); }
-    .photo-grid.spread img:nth-child(8)  { transform: translate(-110%, 60%) rotate(6deg); }
-    .photo-grid.spread img:nth-child(9)  { transform: translate(-10%,  60%) rotate(-5deg); }
-    .photo-grid.spread img:nth-child(10) { transform: translate(90%,   60%) rotate(10deg); }
+    .photo-grid.spread img:nth-child(6)  { transform: translate(-290%, 80%) rotate(4deg); }
+    .photo-grid.spread img:nth-child(7)  { transform: translate(-210%, 80%) rotate(-7deg); }
+    .photo-grid.spread img:nth-child(8)  { transform: translate(-110%, 80%) rotate(6deg); }
+    .photo-grid.spread img:nth-child(9)  { transform: translate(-10%,  80%) rotate(-5deg); }
+    .photo-grid.spread img:nth-child(10) { transform: translate(90%,   80%) rotate(10deg); }
 
     @media (max-width: 480px) {
       .entry { grid-template-columns: 1fr; }
       .entry-year { text-align: left; }
     }
 
-    /* ── Projects ───────────────────────────── */
+    /* ── Projects ───────────────────────────────── */
     .project {
-      margin-bottom: 1.8rem;
-      padding-left: 1.2rem;
-      border-left: 2px solid var(--rule);
+      margin-bottom: 1.9rem;
     }
     .project h3 {
-      font-size: 1.15rem; /* was 1rem */
-      font-style: italic;
+      font-size: var(--fs-md);
+      line-height: 1.35;
       font-weight: normal;
       margin-bottom: .2rem;
     }
-    .project p {
-      font-size: 18px;
-    }
+    .project p { font-size: var(--fs-base); }
     .project .tags {
       display: flex;
       flex-wrap: wrap;
@@ -402,59 +434,61 @@
       margin: .5rem 0;
     }
     .tag {
-      font-size: 15px; /* was 14px */
-      font-family: "Computer Modern Typewriter", "Courier New", monospace;
-      background: #ede9df;
+      font-size: var(--fs-xs);
+      font-family: "ET Book", Georgia, serif;
+      font-variant: small-caps;
+      letter-spacing: 0.05em;
+      background: var(--paper);
       color: var(--muted);
-      padding: 1px 7px;
+      padding: 0 8px;
+      border: 1px solid var(--rule);
       border-radius: 2px;
     }
     .project a {
-      font-size: 16px; /* was 14px */
+      font-size: var(--fs-sm);
       color: var(--accent);
       text-decoration: none;
     }
-    .project a:hover { text-decoration: underline; }
+    .project a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .project-status {
-      font-size: 13px;
+      font-size: var(--fs-xs);
       font-style: normal;
+      font-variant: small-caps;
+      letter-spacing: 0.06em;
       color: var(--muted);
       border: 1px solid var(--rule);
-      border-radius: 3px;
-      padding: 2px 7px;
+      border-radius: 2px;
+      padding: 1px 7px;
       margin-left: 8px;
       white-space: nowrap;
     }
 
-    /* ── Skills ─────────────────────────────── */
+    /* ── Skills ─────────────────────────────────── */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 1.2rem;
     }
     .skill-group h3 {
-      font-size: 16px; /* was 14px */
+      font-size: var(--fs-sm);
       font-variant: small-caps;
-      letter-spacing: .06em;
+      letter-spacing: .1em;
       font-weight: normal;
       color: var(--muted);
       margin-bottom: .5rem;
     }
-    .skill-group ul {
-      list-style: none;
-      padding: 0;
-    }
+    .skill-group ul { list-style: none; padding: 0; }
     .skill-group li {
-      font-size: 18px; /* was 16px */
+      font-size: var(--fs-base);
       padding: 2px 0;
     }
     .skill-group li::before {
-      content: "— ";
-      color: var(--rule);
+      content: "• ";
+      color: var(--ink);
     }
 
-    /* ── Contact ────────────────────────────── */
+    /* ── Contact ────────────────────────────────── */
     .contact-list {
       list-style: none;
       padding: 0;
@@ -465,13 +499,13 @@
     .contact-list li {
       display: flex;
       gap: .8rem;
-      font-size: 19px; /* was 17px */
+      font-size: var(--fs-base);
       align-items: baseline;
     }
     .contact-list .label {
-      font-size: 17px; /* was 15px */
+      font-size: var(--fs-sm);
       font-variant: small-caps;
-      letter-spacing: .05em;
+      letter-spacing: .08em;
       color: var(--muted);
       min-width: 90px;
     }
@@ -479,17 +513,50 @@
       color: var(--accent);
       text-decoration: none;
     }
-    .contact-list a:hover { text-decoration: underline; }
+    .contact-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    /* ── Footer ─────────────────────────────── */
+    /* ── Footer ─────────────────────────────────── */
     footer {
       margin-top: 5rem;
-      border-top: 0.5px solid var(--rule);
+      border-top: 1px solid var(--rule);
       padding-top: 1.2rem;
       text-align: center;
-      font-size: 18px; /* was 16px */
+      font-size: var(--fs-base);
       color: var(--muted);
       font-style: italic;
+    }
+
+    /* ── Mobile ─────────────────────────────────── */
+    @media (max-width: 800px) {
+      .layout {
+        flex-direction: column;
+        gap: 0;
+        padding: 2.5rem 1.5rem 4rem;
+      }
+
+      .sidebar {
+        width: 100%;
+        position: static;
+        text-align: center;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 2.5rem;
+      }
+
+      nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.3rem 1.2rem;
+      }
+
+
+      .main-content { padding-top: 0; }
+
+      /* gallery: back to a simple wrapped grid on small screens */
+      .photo-grid.spread { height: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+      .photo-grid.spread img { position: static; transform: none !important; width: 45%; height: 140px; }
     }
   </style>
 </head>
@@ -557,33 +624,32 @@
 </script>
 <body>
 
-<nav>
-  <a href="#about">About</a>
-  <a href="#education">Education</a>
-  <a href="#experience">Experience</a>
-  <a href="#projects">Projects</a>
-  <a href="#skills">Skills</a>
-  <a href="#blog">Blog</a>
-  <a href="#contact">Contact</a>
-</nav>
+<div class="layout">
 
-<div class="page">
-
-  <!-- ── Header ── -->
-  <header class="header">
-    <img class="avatar" src="photo.jpeg" alt="Anas" />
-    <h1>Anas KARTAOUI</h1>
-    <p class="subtitle">Cybersecurity &amp; AI · ENSICAEN</p>
-    <div class="links">
-      <a href="https://github.com/anaskartaoui" target="_blank">GitHub</a>
-      <a href="https://www.linkedin.com/in/anaskartaoui/" target="_blank">LinkedIn</a>
-      <a href="mailto:anas.kartaoui@ecole.ensicaen.fr">Email</a>
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-name">
+      <span class="first-name"><span class="initial">A</span>nas</span>
+      <span class="last-name">KARTAOUI</span>
     </div>
-  </header>
+    <p class="tagline">❧ Cybersecurity &amp; AI</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="blog.html">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </aside>
 
-  <!-- ── About ── -->
-  <section id="about">
-    <h2>About</h2>
+  <!-- ── Main content ── -->
+  <main class="main-content">
+
+    <!-- ── About ── -->
+    <section id="about">
+      <h2>About</h2>
       <div>
         <p>
           I am a third-year engineering student (M2) at <em>ENSICAEN</em> (École Nationale Supérieure
@@ -599,268 +665,201 @@
           models themselves (adversarial attacks and defenses).
         </p>
       </div>
-  </section>
+    </section>
 
-  <!-- ── Education ── -->
-  <section id="education">
-    <h2>Education</h2>
+    <!-- ── Education ── -->
+    <section id="education">
+      <h2>Education</h2>
 
-    <div class="entry">
-      <div class="entry-year">2024 – 2027</div>
-      <div class="entry-body">
-        <h3>Diplôme d'Ingénieur (Master degree) — Cybersecurity &amp; AI</h3>
-        <div class="place">ENSICAEN, Caen, France</div>
-        <p>Core curriculum: machine learning, adversarial attacks, network security, parallel computing, cryptography, software engineering.</p>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-year">2022 – 2024</div>
-      <div class="entry-body">
-        <h3>Classes Préparatoires MPSI / MP</h3>
-        <div class="place">Casablanca, Morocco</div>
-        <p>Intensive preparatory courses in mathematics, physics, and computer science.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Experience ── -->
-  <section id="experience">
-    <h2>Experience</h2>
-
-    <div class="entry">
-      <div class="entry-year">Apr – Aug 2026</div>
-      <div class="entry-body">
-        <h3>Special Research Intern — ML for Vulnerability Detection in C and C++ Source Code</h3>
-        <div class="place">NAIST, Nara, Japan · supervised by Dr. Youki Kadobayashi</div>
-        <p>
-          Research internship focused on applying machine learning and deep learning techniques to
-          the problem of vulnerability detection in C and C++ source code.
-        </p>
-        <div class="entry-links">
-
-          <button type="button" id="memories-btn" onclick="toggleMemories()">
-            View Memories
-          </button>
+      <div class="entry">
+        <div class="entry-year">2024 – 2027</div>
+        <div class="entry-body">
+          <h3>Diplôme d'Ingénieur (Master degree) — Cybersecurity &amp; AI</h3>
+          <div class="place">ENSICAEN, Caen, France</div>
+          <p>Core curriculum: machine learning, adversarial attacks, network security, parallel computing, cryptography, software engineering.</p>
         </div>
-        <div id="naist-memories" class="naist-memories">
-          <div class="camera-flash" id="naist-flash"></div>
-          <div class="photo-grid" id="naist-photo-grid" onclick="handleGridClick(event)">
-            <img src="assets/imgs/1.jpeg" alt="NAIST internship">
-            <img src="assets/imgs/2.jpeg" alt="NAIST internship">
-            <img src="assets/imgs/3.jpeg" alt="NAIST internship">
-            <img src="assets/imgs/4.jpeg" alt="NAIST internship">
-            <img src="assets/imgs/5.jpeg" alt="NAIST internship">
-            <img src="assets/imgs/6.jpeg" alt="NAIST internship">
-            <img src="assets/imgs/7.jpeg" alt="NAIST internship">
-            <img src="assets/imgs/8.jpeg" alt="NAIST internship">
-            <img src="assets/imgs/9.jpeg" alt="NAIST internship">
-            <img src="assets/imgs/10.jpeg" alt="NAIST internship">
+      </div>
+
+      <div class="entry">
+        <div class="entry-year">2022 – 2024</div>
+        <div class="entry-body">
+          <h3>Classes Préparatoires MPSI / MP</h3>
+          <div class="place">Casablanca, Morocco</div>
+          <p>Intensive preparatory courses in mathematics, physics, and computer science.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Experience ── -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="entry-year">Apr – Aug 2026</div>
+        <div class="entry-body">
+          <h3>Special Research Intern — ML for Vulnerability Detection in C and C++ Source Code</h3>
+          <div class="place">NAIST, Nara, Japan · supervised by Dr. Youki Kadobayashi</div>
+          <p>
+            Research internship focused on applying machine learning and deep learning techniques to
+            the problem of vulnerability detection in C and C++ source code.
+          </p>
+          <div class="entry-links">
+
+            <button type="button" id="memories-btn" onclick="toggleMemories()">
+              View Memories
+            </button>
+          </div>
+          <div id="naist-memories" class="naist-memories">
+            <div class="camera-flash" id="naist-flash"></div>
+            <div class="photo-grid" id="naist-photo-grid" onclick="handleGridClick(event)">
+              <img src="assets/imgs/1.jpeg" alt="NAIST internship">
+              <img src="assets/imgs/2.jpeg" alt="NAIST internship">
+              <img src="assets/imgs/3.jpeg" alt="NAIST internship">
+              <img src="assets/imgs/4.jpeg" alt="NAIST internship">
+              <img src="assets/imgs/5.jpeg" alt="NAIST internship">
+              <img src="assets/imgs/6.jpeg" alt="NAIST internship">
+              <img src="assets/imgs/7.jpeg" alt="NAIST internship">
+              <img src="assets/imgs/8.jpeg" alt="NAIST internship">
+              <img src="assets/imgs/9.jpeg" alt="NAIST internship">
+              <img src="assets/imgs/10.jpeg" alt="NAIST internship">
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── Projects ── -->
-  <section id="projects">
-    <h2>Projects</h2>
+    <!-- ── Projects ── -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project">
+        <h3>Zelkio — Reliable Quotation Data Extraction <a href="https://github.com/anaskartaoui/zelkio-extraction" target="_blank">GitHub</a></h3>
 
-    <div class="project">
-      <h3>ML for Vulnerability Detection in C/C++ Code</h3>
-      <p>
-        Research project on applying machine learning and deep learning techniques to the problem of
-        vulnerability detection in C and C++ source code. Implemented a classical ML approach for
-        experimentation, and a deep learning model on a dataset of real-world vulnerabilities.
-        Compared with LLM models.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">scikit-learn</span>
-        <span class="tag">CodeBERT</span>
-        <span class="tag">Joern</span>
-        <span class="tag">CPG</span>
-      </div>
-      <a href="https://github.com/anaskartaoui/ml-vulnerability-detection" target="_blank">→ GitHub</a>
-    </div>
-
-    <div class="project">
-      <h3>Zelkio — Reliable Quotation Data Extraction <span class="project-status">In Progress</span></h3>
-
-      <p>
-        Industry-oriented software engineering project developed
-        in collaboration with Zelkio. Working as Project Lead
-        in a team of six engineers to improve an existing
-        quotation data extraction pipeline.
-
-        The project focuses on improving extraction reliability,
-        introducing confidence scores, and reducing manual
-        corrections through automated validation.
-      </p>
-
-      <div class="tags">
-        <span class="tag">Software Engineering</span>
-        <span class="tag">Data Extraction</span>
-        <span class="tag">Python</span>
-        <span class="tag">Git</span>
-        <span class="tag">Project Management</span>
-      </div>
-      <a href="https://github.com/anaskartaoui/zelkio-extraction" target="_blank">→ GitHub</a>
-    </div>
-
-    <div class="project">
-      <h3>FrenchGrammarCorrector — French Grammar Error Correction <span class="project-status">In Progress</span></h3>
-
-      <p>
-        Natural Language Processing project focused on
-        automatically detecting and correcting grammatical
-        errors in French text.
-
-        Designed a two-stage pipeline combining CamemBERT
-        for grammatical error detection and sequence-to-sequence
-        Transformer models (mT5/BART) for text correction.
-
-        Explored dataset preprocessing, fine-tuning,
-        and evaluation strategies for French grammatical
-        error correction.
-      </p>
-
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">NLP</span>
-        <span class="tag">PyTorch</span>
-        <span class="tag">Transformers</span>
-        <span class="tag">CamemBERT</span>
-        <span class="tag">mT5 / BART</span>
-        <span class="tag">Hugging Face</span>
-      </div>
-      <a href="https://github.com/anaskartaoui/french-gec" target="_blank">→ GitHub</a>
-    </div>
-
-    <div class="project">
-      <h3>Lost in a Club</h3>
-      <p>
-        An interactive web application for sport clubs to make their fans discover their facilities,
-        services, and history, with an escape game. Developed as a team project for a software
-        engineering course. Built with Flutter. Implemented a real-time game events system, an
-        admin website to manage the application, and a dynamic quiz system for the escape game.
-      </p>
-      <div class="tags">
-        <span class="tag">Flutter</span>
-        <span class="tag">Git versioning</span>
-        <span class="tag">Team Collaboration</span>
-        <span class="tag">Project Management</span>
-      </div>
-      <a href="https://gitlab.com/Houda_Rhrarouch/liac" target="_blank">→ GitLab</a>
-    </div>
-
-    <div class="project">
-      <h3>Qt6 Sudoku Assistant</h3>
-      <p>
-        Desktop application implementing MVC + Observer patterns with FR/EN internationalisation.
-        Includes constraint-propagation solver and step-by-step hint mode.
-      </p>
-      <div class="tags">
-        <span class="tag">C++</span>
-        <span class="tag">Qt6</span>
-        <span class="tag">MVC</span>
-      </div>
-      <a href="https://github.com/anaskartaoui/sudoku-assistant-qt" target="_blank">→ GitHub</a>
-    </div>
-  </section>
-
-
-
-  <!-- ── Skills ── -->
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <h3>Languages</h3>
-        <ul>
-          <li>C / C++</li>
-          <li>Java</li>
-          <li>Python</li>
-          <li>Bash</li>
-          <li>JavaScript / Node.js</li>
-          <li>Dart (Flutter)</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>ML &amp; Data</h3>
-        <ul>
-          <li>PyTorch / HuggingFace</li>
-          <li>scikit-learn</li>
-          <li>CodeBERT / Transformers</li>
-          <li>Tree-Sitter</li>
-          <li>Pandas / NumPy</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>Security</h3>
-        <ul>
-          <li>Adversarial ML (FGSM/PGD/White-Box/Black-Box)</li>
-          <li>Network security / TLS / SSL / IPSec</li>
-          <li>Nmap / OpenVAS</li>
-          <li>Vulnerability analysis</li>
-          <li>Cryptography</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>Tools &amp; Other</h3>
-        <ul>
-          <li>Git / GitHub Actions</li>
-          <li>Docker</li>
-          <li>LaTeX</li>
-          <li>Linux</li>
-          <li>Qt6</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Blog ── -->
-  <section id="blog">
-    <h2>Blog</h2>
-    <div class="blog-preview">
-      <div>
-        <h3>Moul Casquette Explains</h3>
         <p>
-          Notes on machine learning, deep learning, and computer science—explained
-          simply through the concepts I learn.
+          Industry-oriented software engineering project developed
+          in collaboration with Zelkio. Working as Project Lead
+          in a team of six engineers to improve an existing
+          quotation data extraction pipeline.
+
+          The project focuses on improving extraction reliability,
+          introducing confidence scores, and reducing manual
+          corrections through automated validation.
         </p>
-        <a class="blog-link" href="blog.html">Visit the blog →</a>
       </div>
-      <img src="character.png" alt="Moul Casquette, the blog character" />
-    </div>
-  </section>
 
-  <!-- ── Contact ── -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <ul class="contact-list">
-      <li>
-        <span class="label">Email</span>
-        <a href="mailto:anas.kartaoui@ecole.ensicaen.fr">anas.kartaoui@ecole.ensicaen.fr</a>
-      </li>
-      <li>
-        <span class="label">GitHub</span>
-        <a href="https://github.com/anaskartaoui" target="_blank">github.com/anaskartaoui</a>
-      </li>
-      <li>
-        <span class="label">LinkedIn</span>
-        <a href="https://linkedin.com/in/anaskartaoui" target="_blank">linkedin.com/in/anas-kartaoui</a>
-      </li>
-      <li>
-        <span class="label">Location</span>
-        <span>Caen, France</span>
-      </li>
-    </ul>
-  </section>
+      <div class="project">
+        <h3>FrenchGrammarCorrector — French Grammar Error Correction <a href="https://github.com/anaskartaoui/french-gec" target="_blank">GitHub</a></h3>
 
-  <footer>
-    Travail, persévérance et humilité.
-  </footer>
+        <p>
+          Natural Language Processing project focused on
+          automatically detecting and correcting grammatical
+          errors in French text.
+
+          Designed a two-stage pipeline combining CamemBERT
+          for grammatical error detection and sequence-to-sequence
+          Transformer models (mT5/BART) for text correction.
+
+          Explored dataset preprocessing, fine-tuning,
+          and evaluation strategies for French grammatical
+          error correction.
+        </p>
+        
+      </div>
+
+      <div class="project">
+        <h3>Lost in a Club <a href="https://gitlab.com/Houda_Rhrarouch/liac" target="_blank">GitLab</a></h3>
+        <p>
+          An interactive web application for sport clubs to make their fans discover their facilities,
+          services, and history, with an escape game. Developed as a team project for a software
+          engineering course. Built with Flutter. Implemented a real-time game events system, an
+          admin website to manage the application, and a dynamic quiz system for the escape game.
+        </p>
+      </div>
+
+      <div class="project">
+        <h3>Qt6 Sudoku Assistant <a href="https://github.com/anaskartaoui/sudoku-assistant-qt">GitHub</a></h3>
+        <p>
+          Desktop application implementing MVC + Observer patterns with FR/EN internationalisation.
+          Includes constraint-propagation solver and step-by-step hint mode.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Skills ── -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul>
+            <li>C / C++</li>
+            <li>Java</li>
+            <li>Python</li>
+            <li>Bash</li>
+            <li>JavaScript / Node.js</li>
+            <li>Dart (Flutter)</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>ML &amp; Data</h3>
+          <ul>
+            <li>PyTorch / HuggingFace</li>
+            <li>scikit-learn</li>
+            <li>CodeBERT / Transformers</li>
+            <li>Tree-Sitter</li>
+            <li>Pandas / NumPy</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Security</h3>
+          <ul>
+            <li>Adversarial ML (FGSM/PGD/White-Box/Black-Box)</li>
+            <li>Network security / TLS / SSL / IPSec</li>
+            <li>Nmap / OpenVAS</li>
+            <li>Vulnerability analysis</li>
+            <li>Cryptography</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools &amp; Other</h3>
+          <ul>
+            <li>Git / GitHub Actions</li>
+            <li>Docker</li>
+            <li>LaTeX</li>
+            <li>Linux</li>
+            <li>Qt6</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li>
+          <span class="label">Email</span>
+          <a href="mailto:anas.kartaoui@ecole.ensicaen.fr">anas.kartaoui@ecole.ensicaen.fr</a>
+        </li>
+        <li>
+          <span class="label">GitHub</span>
+          <a href="https://github.com/anaskartaoui" target="_blank">github.com/anaskartaoui</a>
+        </li>
+        <li>
+          <span class="label">LinkedIn</span>
+          <a href="https://linkedin.com/in/anaskartaoui" target="_blank">linkedin.com/in/anas-kartaoui</a>
+        </li>
+        <li>
+          <span class="label">Location</span>
+          <span>Caen, France</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      Travail, persévérance et humilité.
+    </footer>
+
+  </main>
 
 </div>
 

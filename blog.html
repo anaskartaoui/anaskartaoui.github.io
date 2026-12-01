@@ -5,110 +5,209 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Moul Casquette Explains — approachable notes on machine learning, deep learning, and computer science by Anas Kartaoui." />
   <title>Moul Casquette Explains · Anas Kartaoui</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
   <link rel="icon" type="image/png" href="icon.png" />
   <style>
+    /* ── Fonts ──────────────────────────────────── */
+    /* ET Book — from github.com/edwardtufte/et-book, self-hosted in assets/fonts/et-book/ */
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.ttf") format("truetype");
+      font-weight: normal; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.ttf") format("truetype");
+      font-weight: normal; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-semi-bold-old-style-figures/et-book-semi-bold-old-style-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-semi-bold-old-style-figures/et-book-semi-bold-old-style-figures.ttf") format("truetype");
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-bold-line-figures/et-book-bold-line-figures.ttf") format("truetype");
+      font-weight: bold; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Elzevier Caps";
+      src: url("assets/fonts/ElzevierCaps.ttf") format("truetype");
+      font-weight: normal; font-style: normal; font-display: block;
+    }
+
     :root {
-      --cream: #faf8f2;
-      --ink: #1a1a1a;
-      --muted: #555;
-      --rule: #c8c0aa;
-      --accent: #2c5282;
+      --cream: #fbf9f4;
+      --ink:   #1c2533;
+      --muted: #5b5f66;
+      --rule:  #d8cfbb;
+      --accent:#a0522d;   /* links (warm sienna) */
+      --gold:  #c9a227;
+      --brick: #7a2e22;
+      --paper: #f1ece0;
       --max-w: 920px;
+      /* type scale (same as index.html) */
+      --fs-xs:   0.75rem;
+      --fs-sm:   0.85rem;
+      --fs-base: 1rem;
+      --fs-md:   1.2rem;
+      --fs-lg:   2rem;
+      --fs-xl:   2.6rem;
+      font-size: 19px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background: var(--cream);
       color: var(--ink);
-      font-family: "Computer Modern Serif", "CMU Serif", Georgia, serif;
-      font-size: 19px;
-      line-height: 1.75;
+      font-family: "ET Book", "EB Garamond", Palatino, Georgia, serif;
+      font-size: var(--fs-base);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
+
+    ::selection { background: var(--brick); color: var(--cream); }
+
+    a { color: var(--accent); }
+
+    /* ── Nav ─────────────────────────────────────── */
     nav {
       display: flex;
       justify-content: center;
-      gap: 2rem;
-      padding: 1.2rem 2rem;
+      gap: 2.5rem;
+      padding: 1.1rem 2rem;
       border-bottom: 1px solid var(--rule);
-      font-size: 20px;
-      letter-spacing: .04em;
     }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--ink); }
+    nav a {
+      font-weight: 600;
+      font-variant: small-caps;
+      letter-spacing: 0.12em;
+      font-size: var(--fs-base);
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--brick); }
+
+    /* ── Layout ─────────────────────────────────── */
     .page {
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 3rem 2rem 6rem;
     }
+
+    /* ── Hero ───────────────────────────────────── */
     .hero {
       display: grid;
-      grid-template-columns: 1fr 260px;
+      grid-template-columns: 1fr 240px;
       gap: 3rem;
       align-items: center;
-      padding: 3rem 0;
-      border-bottom: 1.5px solid var(--ink);
+      padding: 2.5rem 0 3rem;
+      border-bottom: 1px solid var(--rule);
     }
     .eyebrow {
-      color: var(--muted);
-      font-size: 16px;
+      color: var(--gold);
+      font-size: var(--fs-sm);
       font-variant: small-caps;
-      letter-spacing: .1em;
-      margin-bottom: .5rem;
+      letter-spacing: 0.16em;
+      margin-bottom: .6rem;
     }
+    .eyebrow::before { content: "❧ "; letter-spacing: 0; }
     h1 {
-      font-size: 2.7rem;
-      font-weight: normal;
+      font-size: var(--fs-xl);
+      font-weight: bold;
       line-height: 1.1;
+      letter-spacing: 0.01em;
       margin-bottom: 1rem;
+      color: var(--ink);
     }
-    .intro { color: var(--muted); font-size: 1.05rem; }
+    h1::first-letter {
+      font-family: "Elzevier Caps", "ET Book", serif;
+      font-weight: normal;
+      font-size: 1.25em;
+      color: var(--brick);
+    }
+    .intro {
+      color: var(--muted);
+      font-size: var(--fs-md);
+      font-style: italic;
+      line-height: 1.5;
+    }
     .character {
-      width: 260px;
-      height: 260px;
-      object-fit: cover;
-      object-position: 50% 27%;
-      background: #faf8f2;
+      width: 240px;
+      height: 240px;
     }
+
+    /* ── Articles ───────────────────────────────── */
     .articles { margin-top: 3rem; }
     .articles h2 {
-      font-size: 1.3rem;
+      font-size: var(--fs-lg);
       font-weight: normal;
-      font-variant: small-caps;
-      letter-spacing: .08em;
-      border-bottom: .5px solid var(--rule);
-      padding-bottom: .4rem;
-      margin-bottom: 1.4rem;
+      font-style: italic;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: .5rem;
+      margin-bottom: 1rem;
     }
     .article-card {
       display: grid;
       grid-template-columns: 115px 1fr;
-      gap: 1.5rem;
-      padding: 1.4rem 0;
+      gap: 1.4rem;
+      padding: 1.2rem 0;
       border-bottom: 1px solid var(--rule);
     }
-    .article-meta { color: var(--muted); font-size: 16px; }
-    .article-card h3 { font-size: 1.2rem; font-weight: normal; margin-bottom: .35rem; }
+    .article-card:last-child { border-bottom: none; }
+    .article-meta {
+      color: var(--muted);
+      font-size: var(--fs-sm);
+      font-variant: small-caps;
+      letter-spacing: 0.05em;
+      text-align: right;
+      padding-top: 3px;
+      white-space: nowrap;
+    }
+    .article-card h3 {
+      font-size: var(--fs-md);
+      font-weight: normal;
+      line-height: 1.35;
+      margin-bottom: .3rem;
+    }
+    .article-card h3 a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .article-card h3 a:hover { color: var(--brick); }
     .article-card p { color: var(--muted); }
     .status {
       display: inline-block;
       margin-top: .7rem;
       color: var(--accent);
-      font-size: 16px;
+      font-size: var(--fs-sm);
     }
+
+    /* ── Footer ─────────────────────────────────── */
     footer {
       margin-top: 5rem;
-      border-top: .5px solid var(--rule);
+      border-top: 1px solid var(--rule);
       padding-top: 1.2rem;
       text-align: center;
       color: var(--muted);
       font-style: italic;
     }
+
+    /* ── Mobile ─────────────────────────────────── */
     @media (max-width: 650px) {
       .hero { grid-template-columns: 1fr; text-align: center; }
-      .character { grid-row: 1; margin: 0 auto; width: 210px; height: 210px; }
-      h1 { font-size: 2.15rem; }
+      .character { grid-row: 1; margin: 0 auto; width: 190px; height: 190px; }
+      h1 { font-size: var(--fs-lg); }
       .article-card { grid-template-columns: 1fr; gap: .25rem; }
+      .article-meta { text-align: left; }
     }
   </style>
 </head>
@@ -117,29 +216,26 @@
 
 <body>
   <nav>
-    <a href="index.html">← Portfolio</a>
-    <a href="#articles">Articles</a>
+    <a href="index.html">Back</a>
   </nav>
 
   <main class="page">
     <header class="hero">
       <div>
-        <p class="eyebrow">Anas Kartaoui's learning blog</p>
-        <h1>Moul Casquette Explains</h1>
+        <h1>Blog</h1>
         <p class="intro">
-          Machine learning, deep learning, and computer science concepts explained
-          as I learn them—one idea at a time.
+          Machine learning, deep learning, and computer science concepts explained in an approachable way.
         </p>
       </div>
-      <img class="character" src="character.png" alt="Moul Casquette saying hello" />
+      <img class="character" src="art1.jpeg" />
     </header>
 
     <section class="articles" id="articles">
-      <h2>Latest Notes</h2>
+      <h2>Notes</h2>
       <div id="post-list"></div>
     </section>
 
-    <footer>Learn it. Question it. Explain it simply.</footer>
+    <footer>Travail, persévérance et humilité.</footer>
   </main>
   <script>
     async function loadPosts() {

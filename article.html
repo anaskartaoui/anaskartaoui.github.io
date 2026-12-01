@@ -3,27 +3,220 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
   <link rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
   <title>Article · Moul Casquette</title>
 
   <style>
-    body {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 2rem 1rem;
-      background: #faf8f2;
-      color: #1a1a1a;
-      font-family: "Computer Modern Serif", "CMU Serif", Georgia, serif;
-      font-size: 19px;
-      line-height: 1.75;
+    /* ── Fonts ──────────────────────────────────── */
+    /* ET Book — from github.com/edwardtufte/et-book, self-hosted in assets/fonts/et-book/ */
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.ttf") format("truetype");
+      font-weight: normal; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.ttf") format("truetype");
+      font-weight: normal; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-semi-bold-old-style-figures/et-book-semi-bold-old-style-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-semi-bold-old-style-figures/et-book-semi-bold-old-style-figures.ttf") format("truetype");
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "ET Book";
+      src: url("assets/fonts/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff"),
+           url("assets/fonts/et-book/et-book-bold-line-figures/et-book-bold-line-figures.ttf") format("truetype");
+      font-weight: bold; font-style: normal; font-display: swap;
     }
 
-    a { color: #2c5282; }
-    h1 { line-height: 1.2; }
+    :root {
+      --cream: #fbf9f4;
+      --ink:   #1c2533;
+      --muted: #5b5f66;
+      --rule:  #d8cfbb;
+      --accent:#a0522d;   /* links (warm sienna) */
+      --gold:  #c9a227;
+      --brick: #7a2e22;
+      --paper: #f1ece0;
+      /* type scale (same as index.html) */
+      --fs-xs:   0.75rem;
+      --fs-sm:   0.85rem;
+      --fs-base: 1rem;
+      --fs-md:   1.2rem;
+      --fs-lg:   2rem;
+      --fs-xl:   2.6rem;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 19px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 6rem;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "ET Book", "EB Garamond", Palatino, Georgia, serif;
+      font-size: var(--fs-base);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--brick); color: var(--cream); }
+
+    a { color: var(--accent); text-underline-offset: 3px; }
+
+    /* "← Retour au blog" (first link of the page) */
+    body > a:first-child {
+      display: inline-block;
+      margin-bottom: 2.5rem;
+      font-weight: 600;
+      font-variant: small-caps;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    body > a:first-child:hover { color: var(--brick); }
+
     img { max-width: 100%; height: auto; }
-    pre { overflow-x: auto; }
+
+    /* ── Title ──────────────────────────────────── */
+    h1 {
+      font-size: var(--fs-xl);
+      font-weight: bold;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      margin: 0 0 1.5rem;
+    }
+    #article-title:empty { display: none; }
+
+    /* ── Article body (rendered markdown) ───────── */
+    #article-content p { margin: 0 0 1rem; }
+
+    #article-content h1 {
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    #article-content h2 {
+      font-size: var(--fs-lg);
+      font-weight: normal;
+      font-style: italic;
+      line-height: 1.2;
+      margin: 2.8rem 0 1rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    #article-content h3 {
+      font-size: var(--fs-md);
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 2rem 0 .6rem;
+    }
+    #article-content h4 {
+      font-size: var(--fs-base);
+      font-weight: normal;
+      font-variant: small-caps;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin: 1.6rem 0 .4rem;
+    }
+
+    #article-content ul,
+    #article-content ol { margin: 0 0 1rem 1.4rem; }
+    #article-content li { margin-bottom: .3rem; }
+    #article-content li::marker { color: var(--brick); }
+
+    #article-content blockquote {
+      margin: 1.5rem 0;
+      padding: .2rem 0 .2rem 1.2rem;
+      border-left: 2px solid var(--rule);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    #article-content hr {
+      border: none;
+      text-align: center;
+      margin: 2.5rem 0;
+    }
+    #article-content hr::after {
+      content: "❧";
+      color: var(--brick);
+    }
+
+    /* inline code & code blocks */
+    #article-content code {
+      font-family: var(--mono);
+      font-size: 0.8em;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 0 .3em;
+    }
+    #article-content pre {
+      overflow-x: auto;
+      margin: 1.2rem 0 1.4rem;
+      padding: 1rem 1.2rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      line-height: 1.5;
+    }
+    #article-content pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.78rem;
+    }
+
+    /* tables */
+    #article-content table {
+      border-collapse: collapse;
+      margin: 1.2rem 0 1.4rem;
+      font-size: var(--fs-sm);
+      width: 100%;
+    }
+    #article-content th,
+    #article-content td {
+      padding: .4rem .8rem;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+    }
+    #article-content th {
+      font-weight: normal;
+      font-variant: small-caps;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border-bottom-color: var(--ink);
+    }
+
+    #article-content img {
+      display: block;
+      margin: 1.5rem auto;
+    }
+
+    /* math (KaTeX) */
+    #article-content .katex { font-size: 1.05em; }
+    #article-content .katex-display,
+    #article-content eq[style*="block"],
+    #article-content section.eqno {
+      margin: 1.2rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: var(--fs-lg); }
+      #article-content h2 { font-size: 1.6rem; }
+    }
   </style>
 </head>
 
